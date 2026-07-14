@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>은하 관광 가이드 · SPACE TRAVEL MAGAZINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0b1220;
+  --void-2:#141f36;
+  --paper:#f4ede0;
+  --paper-2:#ece2cd;
+  --ink:#241f18;
+  --rust:#c1502e;
+  --gold:#e0a233;
+  --teal:#2f7a6f;
+  --line:rgba(36,31,24,0.14);
+  --line-dark:rgba(244,237,224,0.16);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans KR', sans-serif;
+  overflow-x:hidden;
+}
+.poster{ font-family:'Bebas Neue', sans-serif; letter-spacing:1px; }
+.mono{ font-family:'Space Mono', monospace; }
+::selection{ background:var(--rust); color:#fff; }
+
+/* ===== NAV / TICKET BAR ===== */
+nav{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 26px;
+  background:var(--void);
+  border-bottom:3px solid var(--gold);
+}
+nav .brand{
+  color:var(--paper); font-family:'Bebas Neue', sans-serif;
+  font-size:20px; letter-spacing:2px; display:flex; align-items:center; gap:10px;
+}
+nav .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--rust); display:inline-block; }
+nav ul{ list-style:none; display:flex; gap:18px; flex-wrap:wrap; }
+nav a{
+  color:#c8cbe0; text-decoration:none; font-family:'Space Mono', monospace;
+  font-size:11.5px; letter-spacing:0.3px; transition:color 0.2s; white-space:nowrap;
+}
+nav a:hover{ color:var(--gold); }
+
+/* ===== COVER ===== */
+.cover{
+  position:relative; min-height:96vh;
+  background:radial-gradient(ellipse at 30% 20%, #1c2a4d 0%, var(--void) 55%, #060910 100%);
+  color:var(--paper);
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:34px 6vw 50px;
+  overflow:hidden;
+}
+.cover::before{
+  content:''; position:absolute; inset:0;
+  background-image:radial-gradient(1.5px 1.5px at 20% 30%, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 70% 60%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 45% 80%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 85% 20%, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, #fff 100%, transparent),
+    radial-gradient(1px 1px at 10% 70%, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 75%, #fff 100%, transparent);
+  opacity:0.55; pointer-events:none;
+}
+.cover-top{ display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:1; }
+.issue-tag{ font-family:'Space Mono', monospace; font-size:12px; letter-spacing:2px; color:var(--gold); }
+.cover-mid{ position:relative; z-index:1; text-align:center; padding:30px 0; }
+.cover-mid .kicker{ font-family:'Space Mono', monospace; font-size:13px; color:#9aa4c4; letter-spacing:4px; margin-bottom:14px; }
+.cover-mid h1{
+  font-family:'Bebas Neue', sans-serif; font-weight:400;
+  font-size:clamp(48px, 12vw, 130px); line-height:0.92; letter-spacing:2px;
+  color:var(--paper);
+}
+.cover-mid h1 span{ color:var(--rust); }
+.cover-mid p{
+  max-width:520px; margin:22px auto 0; color:#c8cbe0; font-size:15px; line-height:1.85;
+}
+.cover-bottom{
+  position:relative; z-index:1;
+  display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:30px;
+}
+.stamp{
+  font-family:'Space Mono', monospace; font-size:11px; color:#0b1220;
+  background:var(--gold); padding:7px 14px; border-radius:3px; font-weight:700;
+  transform:rotate(-2deg);
+}
+.stamp:nth-child(2){ background:var(--teal); color:#fff; transform:rotate(1.5deg); }
+.stamp:nth-child(3){ background:var(--rust); color:#fff; transform:rotate(-1deg); }
+.stamp:nth-child(4){ background:#d7cdb4; color:#0b1220; transform:rotate(2deg); }
+
+/* ===== SECTION SHELL ===== */
+section.page{
+  position:relative; max-width:1080px; margin:0 auto;
+  padding:90px 6vw 30px;
+  opacity:0; transform:translateY(24px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+section.page.in{ opacity:1; transform:translateY(0); }
+.dark-page{
+  max-width:none; background:var(--void); color:var(--paper);
+  padding-left:0; padding-right:0;
+}
+.dark-page > .inner{ max-width:1080px; margin:0 auto; padding:90px 6vw 70px; }
+
+.masthead{ margin-bottom:40px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+.masthead .no{ font-family:'Bebas Neue', sans-serif; font-size:52px; color:var(--rust); line-height:1; }
+.masthead .titles h2{ font-family:'Bebas Neue', sans-serif; font-size:clamp(28px,4.4vw,44px); letter-spacing:1px; }
+.masthead .titles .sub{ font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:2px; color:var(--rust); }
+.dark-page .masthead .no{ color:var(--gold); }
+.dark-page .masthead .titles .sub{ color:var(--gold); }
+.lede{ max-width:660px; font-size:15px; line-height:1.9; color:#4a4335; margin-bottom:8px; }
+.dark-page .lede{ color:#c8cbe0; }
+
+/* intro concept cards */
+.intro-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:30px; }
+.intro-card{
+  background:var(--paper-2); border:1px solid var(--line); border-radius:4px;
+  padding:22px 20px; position:relative;
+}
+.intro-card .mark{ font-family:'Bebas Neue',sans-serif; font-size:30px; color:var(--rust); margin-bottom:8px; }
+.intro-card h3{ font-size:14.5px; margin-bottom:8px; }
+.intro-card p{ font-size:13px; color:#5a5344; line-height:1.7; }
+
+/* home base panel (milky way) */
+.homebase{
+  display:grid; grid-template-columns:1fr 1.2fr; gap:30px; align-items:center; margin-top:20px;
+}
+@media(max-width:800px){ .homebase{ grid-template-columns:1fr; } }
+.ticket{
+  background:var(--paper); border:2px dashed var(--rust); border-radius:8px;
+  padding:22px; position:relative;
+}
+.ticket .row{ display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:11.5px; padding:8px 0; border-bottom:1px dotted var(--line); color:#5a5344; }
+.ticket .row:last-child{ border-bottom:none; }
+.ticket .row b{ color:var(--ink); }
+.ticket-head{ font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--rust); margin-bottom:12px; letter-spacing:1px; }
+.mw-svg-box svg{ width:100%; height:auto; display:block; }
+
+/* destination cards - hubble types as travel spreads */
+.dest-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:34px; }
+.dest-card{
+  background:var(--paper); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:transform 0.25s;
+}
+.dest-card:hover{ transform:translateY(-5px); }
+.dest-visual{
+  height:150px; display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.dest-visual svg{ width:70%; height:70%; }
+.dest-body{ padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.dest-code{ font-family:'Space Mono',monospace; font-size:11px; color:var(--rust); letter-spacing:1px; margin-bottom:6px; }
+.dest-body h3{ font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:0.5px; margin-bottom:8px; }
+.dest-body p{ font-size:12.8px; color:#5a5344; line-height:1.7; margin-bottom:12px; flex:1; }
+.dest-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.dest-tags span{ font-family:'Space Mono',monospace; font-size:10px; background:var(--paper-2); padding:3px 8px; border-radius:10px; color:#4a4335; }
+.dest-rating{ display:flex; align-items:center; gap:6px; font-family:'Space Mono',monospace; font-size:11px; color:#8a8168; }
+.dest-rating .stars{ color:var(--gold); letter-spacing:1px; }
+
+/* attraction row (clusters/nebulae) */
+.attr-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:28px; }
+.attr-card{
+  background:var(--void-2); border:1px solid var(--line-dark); border-radius:6px; padding:20px; color:var(--paper);
+}
+.attr-card .badge{ display:inline-block; font-family:'Space Mono',monospace; font-size:10px; background:var(--gold); color:#0b1220; padding:3px 8px; border-radius:10px; margin-bottom:10px; }
+.attr-card h4{ font-family:'Bebas Neue',sans-serif; font-size:19px; margin-bottom:8px; letter-spacing:0.5px; }
+.attr-card p{ font-size:12.5px; color:#c8cbe0; line-height:1.7; }
+
+/* advisory (hubble law) */
+.advisory{
+  margin-top:26px; background:#241108; border:1px solid #5a2a1a; border-radius:8px; padding:26px;
+  display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:flex-start;
+}
+@media(max-width:600px){ .advisory{ grid-template-columns:1fr; } }
+.advisory .icon{ font-family:'Bebas Neue',sans-serif; font-size:40px; color:var(--rust); }
+.advisory h4{ font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--gold); margin-bottom:8px; letter-spacing:0.5px; }
+.advisory p{ font-size:13px; color:#e8ddc8; line-height:1.85; }
+.advisory .grid-mini{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+.advisory .grid-mini .m{ background:rgba(255,255,255,0.05); border-radius:6px; padding:10px; text-align:center; }
+.advisory .grid-mini .m .v{ font-family:'Space Mono',monospace; color:var(--gold); font-size:13px; }
+.advisory .grid-mini .m .l{ font-family:'Space Mono',monospace; color:#9a9280; font-size:10px; margin-top:4px; }
+
+/* footer */
+footer{
+  background:var(--void); color:var(--paper); text-align:center;
+  padding:60px 6vw 46px; border-top:3px solid var(--gold);
+}
+footer .poster{ font-size:30px; color:var(--gold); margin-bottom:14px; }
+footer p{ color:#c8cbe0; font-size:13px; max-width:520px; margin:0 auto 22px; line-height:1.8; }
+.recap-tags{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.recap-tags span{ font-family:'Space Mono',monospace; font-size:11px; color:#c8cbe0; border:1px solid var(--line-dark); padding:6px 12px; border-radius:20px; }
+.foot-note{ margin-top:28px; font-size:10.5px; color:#5a6284; font-family:'Space Mono',monospace; }
+
+@media(prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  section.page{ transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dot"></span>SPACE TRAVEL MAG</div>
+  <ul>
+    <li><a href="#intro">여행 안내</a></li>
+    <li><a href="#homebase">홈베이스</a></li>
+    <li><a href="#destinations">은하 여행지</a></li>
+    <li><a href="#attractions">명소</a></li>
+    <li><a href="#advisory">여행 주의사항</a></li>
+  </ul>
+</nav>
+
+<header class="cover">
+  <div class="cover-top">
+    <span class="issue-tag mono">ISSUE No.01 · 2026 SPRING</span>
+    <span class="issue-tag mono">PRICE ∞ LIGHT-YEARS</span>
+  </div>
+  <div class="cover-mid">
+    <div class="kicker mono">A FIELD GUIDE TO THE COSMOS</div>
+    <h1>은하 <span>관광</span><br>가이드</h1>
+    <p>타원은하의 고요한 해안부터 나선은하의 화려한 소용돌이 팔까지 — 우주에서 가장 아름다운 여행지들을 소개합니다. 은하의 세계로 함께 떠나요.</p>
+  </div>
+  <div class="cover-bottom">
+    <span class="stamp">✦ 타원은하</span>
+    <span class="stamp">✦ 나선은하</span>
+    <span class="stamp">✦ 막대나선은하</span>
+    <span class="stamp">✦ 불규칙은하</span>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="page" id="intro">
+  <div class="masthead">
+    <span class="no poster">01</span>
+    <div class="titles">
+      <div class="sub mono">BEFORE YOU GO</div>
+      <h2>여행을 떠나기 전에 — 은하란?</h2>
+    </div>
+  </div>
+  <p class="lede">은하는 수천억 개의 별과 성단, 성운, 성간물질이 중력으로 묶여 이룬 거대한 우주 도시입니다. 여행을 떠나기 전, 이 도시를 이루는 구성원들을 먼저 만나보세요.</p>
+  <div class="intro-grid">
+    <div class="intro-card"><div class="mark poster">★</div><h3>별 (항성)</h3><p>도시를 채우는 시민들. 스스로 빛을 내며 은하 하나에 수천억 개가 살고 있습니다.</p></div>
+    <div class="intro-card"><div class="mark poster">◈</div><h3>성단</h3><p>별들이 모여 사는 마을. 산개성단과 구상성단, 두 가지 형태의 동네가 있습니다.</p></div>
+    <div class="intro-card"><div class="mark poster">☁</div><h3>성운</h3><p>가스와 먼지가 만드는 구름 지대. 별이 태어나는 산부인과이자 별이 남긴 유적지입니다.</p></div>
+    <div class="intro-card"><div class="mark poster">·</div><h3>성간물질</h3><p>도시 곳곳을 채우는 공기 같은 존재. 별을 만드는 재료가 되는 가스와 티끌입니다.</p></div>
+  </div>
+</section>
+
+<!-- HOME BASE : 우리은하 -->
+<section class="page" id="homebase">
+  <div class="masthead">
+    <span class="no poster">02</span>
+    <div class="titles">
+      <div class="sub mono">HOME BASE</div>
+      <h2>우리의 출발지, 우리은하</h2>
+    </div>
+  </div>
+  <p class="lede">모든 여행은 이곳에서 시작됩니다. 막대나선은하로 추정되는 우리은하는 지름 약 10만 광년, 태양계는 그중 오리온 나선팔에 자리한 작은 마을입니다.</p>
+  <div class="homebase">
+    <div class="mw-svg-box">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="haloG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c1502e" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#c1502e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="coreG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff3d6"/>
+            <stop offset="60%" stop-color="#e0a233"/>
+            <stop offset="100%" stop-color="#e0a233" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#haloG)"/>
+        <g fill="none" stroke="#2f7a6f" stroke-width="2.5" opacity="0.8">
+          <path d="M200,200 C250,140 330,140 350,80"/>
+          <path d="M200,200 C150,260 70,260 50,320"/>
+          <path d="M200,200 C260,250 260,330 320,360"/>
+          <path d="M200,200 C140,150 140,70 80,40"/>
+        </g>
+        <circle cx="200" cy="200" r="32" fill="url(#coreG)"/>
+        <circle cx="245" cy="245" r="5" fill="#241f18"/>
+        <text x="252" y="250" class="mono" font-size="11" fill="#241f18">태양계</text>
+      </svg>
+    </div>
+    <div class="ticket">
+      <div class="ticket-head">BOARDING PASS · 은하수 급행</div>
+      <div class="row"><span>목적지</span><b>우리은하 (Milky Way)</b></div>
+      <div class="row"><span>은하 형태</span><b>막대나선은하 (SBc 추정)</b></div>
+      <div class="row"><span>지름</span><b>약 100,000 광년</b></div>
+      <div class="row"><span>태양계 좌표</span><b>은하 중심에서 약 26,000광년, 오리온 팔</b></div>
+      <div class="row"><span>은하 중심 공전 주기</span><b>약 2억 년 / 1바퀴</b></div>
+      <div class="row"><span>추천 명소</span><b>은하핵 · 나선팔 · 헤일로 구상성단</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS : Hubble classification -->
+<section class="page dark-page" id="destinations">
+  <div class="inner">
+    <div class="masthead">
+      <span class="no poster">03</span>
+      <div class="titles">
+        <div class="sub mono">DESTINATION GUIDE</div>
+        <h2>은하 형태별 여행지 — 허블의 분류 지도</h2>
+      </div>
+    </div>
+    <p class="lede">천문학자 에드윈 허블이 그린 우주 지도를 따라, 서로 다른 개성을 가진 네 가지 은하 여행지를 소개합니다.</p>
+
+    <div class="dest-grid">
+      <!-- Elliptical -->
+      <div class="dest-card">
+        <div class="dest-visual" style="background:radial-gradient(circle,#3a2c1c,#1c1610);">
+          <svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="42" ry="24" fill="#e0a233" opacity="0.9"/></svg>
+        </div>
+        <div class="dest-body">
+          <div class="dest-code mono">TYPE E0 – E7</div>
+          <h3>타원은하 — 고요의 평원</h3>
+          <p>둥근 공에서부터 럭비공처럼 납작해진 모습까지, 편평도에 따라 E0(원형)부터 E7(가장 납작함)까지 나뉩니다. 늙은 별들이 모여 사는 조용한 동네로, 성간물질이 적어 새 별이 잘 태어나지 않습니다.</p>
+          <div class="dest-tags"><span>늙은 별</span><span>성간물질 적음</span><span>편평도로 세분</span></div>
+          <div class="dest-rating">여행 난이도 <span class="stars">★★☆☆☆</span></div>
+        </div>
+      </div>
+
+      <!-- Lenticular -->
+      <div class="dest-card">
+        <div class="dest-visual" style="background:radial-gradient(circle,#1c3a34,#101c1a);">
+          <svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="40" ry="14" fill="none" stroke="#2f7a6f" stroke-width="3"/><circle cx="60" cy="60" r="15" fill="#2f7a6f"/></svg>
+        </div>
+        <div class="dest-body">
+          <div class="dest-code mono">TYPE S0</div>
+          <h3>렌즈형은하 — 경계의 도시</h3>
+          <p>타원은하와 나선은하의 중간 지점에 위치한 환승 도시입니다. 원반 구조는 있지만 뚜렷한 나선팔은 없는, 두 세계의 특징이 섞인 독특한 풍경을 만나볼 수 있습니다.</p>
+          <div class="dest-tags"><span>원반 있음</span><span>나선팔 없음</span><span>중간 형태</span></div>
+          <div class="dest-rating">여행 난이도 <span class="stars">★★★☆☆</span></div>
+        </div>
+      </div>
+
+      <!-- Spiral -->
+      <div class="dest-card">
+        <div class="dest-visual" style="background:radial-gradient(circle,#1c2a3a,#10161c);">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="8" fill="#5ee7ff" opacity="0.9"/>
+            <path d="M60,60 C78,40 108,50 100,78 C92,102 58,98 55,74" fill="none" stroke="#5ee7ff" stroke-width="3"/>
+            <path d="M60,60 C42,80 12,70 20,42 C28,18 62,22 65,46" fill="none" stroke="#5ee7ff" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="dest-body">
+          <div class="dest-code mono">TYPE Sa – Sc</div>
+          <h3>정상나선은하 — 소용돌이 군도</h3>
+          <p>은하핵을 중심으로 아름다운 나선팔이 뻗어 나온 화려한 여행지. Sa(팔이 촘촘히 감김)부터 Sc(팔이 느슨하게 풀림)까지 감긴 정도에 따라 풍경이 달라집니다. 나선팔은 별이 활발히 태어나는 인기 관광지입니다.</p>
+          <div class="dest-tags"><span>나선팔</span><span>별 탄생 활발</span><span>감긴 정도로 세분</span></div>
+          <div class="dest-rating">여행 난이도 <span class="stars">★★★★☆</span></div>
+        </div>
+      </div>
+
+      <!-- Barred Spiral -->
+      <div class="dest-card">
+        <div class="dest-visual" style="background:radial-gradient(circle,#3a2418,#1c130d);">
+          <svg viewBox="0 0 120 120">
+            <line x1="42" y1="60" x2="78" y2="60" stroke="#c1502e" stroke-width="5"/>
+            <path d="M78,60 C96,42 116,52 106,74 C98,90 74,86 74,64" fill="none" stroke="#c1502e" stroke-width="3"/>
+            <path d="M42,60 C24,78 4,68 14,46 C22,30 46,34 46,56" fill="none" stroke="#c1502e" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="dest-body">
+          <div class="dest-code mono">TYPE SBa – SBc</div>
+          <h3>막대나선은하 — 다리 건너 나선 마을</h3>
+          <p>은하핵을 가로지르는 막대 구조가 랜드마크! 그 끝에서 나선팔이 뻗어 나옵니다. 우리은하도 이 유형(SBc 추정)에 가까워, 홈베이스와 가장 닮은 이국적인 여행지로 꼽힙니다.</p>
+          <div class="dest-tags"><span>막대 구조</span><span>나선팔</span><span>우리은하와 유사</span></div>
+          <div class="dest-rating">여행 난이도 <span class="stars">★★★★☆</span></div>
+        </div>
+      </div>
+
+      <!-- Irregular -->
+      <div class="dest-card">
+        <div class="dest-visual" style="background:radial-gradient(circle,#2c1c3a,#16101c);">
+          <svg viewBox="0 0 120 120"><path d="M40,80 c-14,-18 8,-30 22,-18 c10,-20 34,-10 28,8 c18,4 12,26 -6,26 c-4,14 -26,14 -30,0 c-16,2 -22,-14 -14,-16z" fill="#8a7bff" opacity="0.9"/></svg>
+        </div>
+        <div class="dest-body">
+          <div class="dest-code mono">TYPE Irr</div>
+          <h3>불규칙은하 — 자유 여행자의 섬</h3>
+          <p>정해진 형태가 없는 자유분방한 여행지. 대개 크기가 작지만 성간물질이 풍부해 별이 활발하게 태어나는, 개성 넘치는 예술가 마을 같은 곳입니다.</p>
+          <div class="dest-tags"><span>형태 불규칙</span><span>성간물질 풍부</span><span>소규모</span></div>
+          <div class="dest-rating">여행 난이도 <span class="stars">★★★☆☆</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS : clusters & nebulae -->
+<section class="page" id="attractions">
+  <div class="masthead">
+    <span class="no poster">04</span>
+    <div class="titles">
+      <div class="sub mono">MUST-SEE SPOTS</div>
+      <h2>은하 속 필수 명소 — 성단과 성운</h2>
+    </div>
+  </div>
+  <p class="lede">어느 은하를 방문하든 놓치지 말아야 할 명소들이 있습니다. 별들이 모여 사는 마을과, 신비로운 구름 지대를 둘러보세요.</p>
+  <div class="attr-grid">
+    <div class="attr-card">
+      <span class="badge">성단</span>
+      <h4>산개성단</h4>
+      <p>수백~수천 개의 젊고 파란 별들이 느슨하게 모여 있는 신흥 마을. 나선팔 주변에서 쉽게 만날 수 있습니다. (예: 플레이아데스)</p>
+    </div>
+    <div class="attr-card">
+      <span class="badge">성단</span>
+      <h4>구상성단</h4>
+      <p>수만~수십만 개의 늙고 붉은 별들이 공 모양으로 촘촘히 모인 유서 깊은 도시. 은하 헤일로 지역에서 발견됩니다. (예: 헤라클레스 대성단)</p>
+    </div>
+    <div class="attr-card">
+      <span class="badge">성운</span>
+      <h4>방출성운</h4>
+      <p>근처 별의 에너지를 받아 스스로 붉게 빛나는 포토 스팟. 은하 여행 중 가장 화려한 야경을 자랑합니다.</p>
+    </div>
+    <div class="attr-card">
+      <span class="badge">성운</span>
+      <h4>반사성운</h4>
+      <p>주변 별빛을 반사해 푸르게 빛나는 지대. 은은한 파란 조명이 인상적인 명소입니다.</p>
+    </div>
+    <div class="attr-card">
+      <span class="badge">성운</span>
+      <h4>암흑성운</h4>
+      <p>뒤편의 별빛을 가려 그림자처럼 보이는 신비로운 구역. 실루엣 사진 명소로 유명합니다.</p>
+    </div>
+    <div class="attr-card">
+      <span class="badge">규모</span>
+      <h4>우주의 스케일</h4>
+      <p>태양계 &lt; 은하 &lt; 은하군·은하단 &lt; 초은하단 &lt; 우주 순으로 커지는 우주의 행정구역을 기억해두세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORY : Hubble Law -->
+<section class="page" id="advisory">
+  <div class="masthead">
+    <span class="no poster">05</span>
+    <div class="titles">
+      <div class="sub mono">TRAVEL ADVISORY</div>
+      <h2>여행 전 꼭 알아두세요 — 우주는 팽창 중</h2>
+    </div>
+  </div>
+  <p class="lede">모든 은하 목적지는 지금 이 순간에도 우리에게서 점점 멀어지고 있습니다. 여행 계획을 세우기 전, 아래 안내를 확인하세요.</p>
+  <div class="advisory">
+    <div class="icon poster">!</div>
+    <div>
+      <h4>적색편이 &amp; 허블 법칙 안내</h4>
+      <p>외부은하의 빛을 분석하면 스펙트럼이 붉은 쪽으로 치우친 <b>적색편이</b>가 관측됩니다. 이는 은하가 멀어지고 있다는 증거이며, 멀리 있는 은하일수록 더 빠르게 멀어집니다. 거리와 후퇴 속도가 비례하는 이 관계를 <b>허블 법칙(v = H·r)</b>이라 부르며, 우주가 팽창하고 있다는 대표적인 증거로 쓰입니다.</p>
+      <div class="grid-mini">
+        <div class="m"><div class="v mono">가까운 은하</div><div class="l mono">적색편이 작음</div></div>
+        <div class="m"><div class="v mono">중간 거리</div><div class="l mono">적색편이 중간</div></div>
+        <div class="m"><div class="v mono">먼 은하</div><div class="l mono">적색편이 큼</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="poster">EDITOR'S SIGN-OFF</div>
+  <p>은하의 개념부터 우리은하의 정보, 허블 분류에 따른 네 가지 은하 여행지, 성단과 성운 명소, 그리고 우주 팽창 안내까지 — 즐거운 은하 여행 되세요.</p>
+  <div class="recap-tags">
+    <span>은하 · 성단 · 성운</span>
+    <span>타원 · 렌즈형 · 나선 · 막대나선 · 불규칙</span>
+    <span>산개성단 · 구상성단</span>
+    <span>허블 법칙 · 적색편이</span>
+  </div>
+  <p class="foot-note mono">SPACE TRAVEL MAGAZINE · 2022 개정 교육과정 은하 단원 학습 가이드</p>
+</footer>
+
+<script>
+const pages = document.querySelectorAll('section.page');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+pages.forEach(p => io.observe(p));
+</script>
+</body>
+</html>
